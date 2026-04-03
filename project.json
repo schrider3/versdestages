@@ -1,0 +1,30 @@
+{
+	"contentrating" : "Everyone",
+	"description" : "Aktueller Vers des Tages",
+	"file" : "index.html",
+	"general" : 
+	{
+		"properties" : 
+		{
+			"schemecolor" : 
+			{
+				"order" : 0,
+				"text" : "ui_browse_properties_scheme_color",
+				"type" : "color",
+				"value" : "0 0 0"
+			}
+		}
+	},
+	"preview" : "preview.jpg",
+	"ratingsex" : "none",
+	"ratingviolence" : "none",
+	"snapshotformat" : -1,
+	"snapshotoverlay" : "",
+	"tags" : [ "Relaxing" ],
+	"title" : "Vers des Tages GERMAN",
+	"type" : "web",
+	"version" : 3,
+	"visibility" : "public",
+	"workshopid" : "3692220048",
+	"workshopurl" : "steam://url/CommunityFilePage/3692220048"
+}

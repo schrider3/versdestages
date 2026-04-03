@@ -1,0 +1,167 @@
+* {
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+}
+
+@font-face {
+font-family: 'Bible Script';
+src: url('./BibleScriptStd.otf') format('opentype');
+font-weight: normal;
+font-style: normal;
+font-display: swap;
+}
+
+html, body {
+width: 100%;
+height: 100%;
+overflow: hidden;
+}
+
+body {
+background: #000000;
+font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+position: fixed;
+top: 0;
+left: 0;
+right: 0;
+bottom: 0;
+}
+
+.container {
+width: 100vw;
+height: 100vh;
+display: flex;
+flex-direction: column;
+justify-content: center;
+align-items: center;
+position: relative;
+}
+
+.cross-container {
+position: absolute;
+top: 20%;
+left: 50%;
+transform: translate(-50%, -50%);
+z-index: 1;
+}
+
+.cross {
+position: relative;
+width: 200px;
+height: 380px;
+}
+
+.cross::before,
+.cross::after {
+content: '';
+position: absolute;
+background: #ffffff;
+box-shadow: 0 0 30px rgba(255,255,255,0.4);
+border-radius: 3px;
+/* HIER: moderne, ruhige Glow-Animation ohne Opacity-Flackern */
+filter: brightness(1.2) contrast(1.05);
+animation: neonFlicker 8s ease-in-out infinite;
+}
+
+/* Moderner Glow: keine Transparenz-Änderung, nur subtile Helligkeit / Blur */
+.cross::before,
+.cross::after {
+content: '';
+position: absolute;
+background: #ffffff;
+box-shadow: 0 0 18px rgba(255,255,255,0.25);
+border-radius: 3px;
+filter: brightness(1.05) contrast(1.02);
+animation: neonFlicker 10s ease-in-out infinite;
+}
+
+/* sehr dezenter, moderner Glow */
+@keyframes neonFlicker {
+0%, 100% {
+filter:
+brightness(1.05) contrast(1.02)
+drop-shadow(0 0 4px rgba(255,255,255,0.25))
+drop-shadow(0 0 10px rgba(255,255,255,0.12));
+}
+50% {
+filter:
+brightness(1.10) contrast(1.04)
+drop-shadow(0 0 6px rgba(255,255,255,0.30))
+drop-shadow(0 0 14px rgba(255,255,255,0.16));
+}
+}
+/* Vertical bar of the cross - with gap for horizontal bar */
+.cross::before {
+width: 25px;
+height: 380px;
+left: 50%;
+transform: translateX(-50%);
+background:
+linear-gradient(to bottom,
+#ffffff 0%,
+#ffffff 25%,
+transparent 25%,
+transparent 29.74%,
+#ffffff 29.74%,
+#ffffff 100%);
+}
+
+/* Horizontal bar of the cross */
+.cross::after {
+width: 225px;
+height: 25px;
+top: 95px;
+left: 50%;
+transform: translateX(-50%);
+}
+
+.verse-container {
+position: absolute;
+top: 40%;
+left: 50%;
+transform: translateX(-50%);
+max-width: 900px;
+width: 90%;
+text-align: center;
+z-index: 2;
+padding: 35px 40px;
+background: rgba(0, 0, 0, 0.3);
+border-radius: 8px;
+backdrop-filter: blur(5px);
+}
+
+.verse-text {
+color: #ffffff;
+font-size: 32px;
+line-height: 1.8;
+margin-bottom: 25px;
+text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
+font-style: normal;
+font-weight: 400;
+font-family: 'Bible Script', 'Brush Script MT', cursive;
+}
+
+.verse-reference {
+color: #e0e0e0;
+font-size: 28px;
+font-weight: 400;
+text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9);
+font-family: 'Bible Script', 'Brush Script MT', cursive;
+}
+
+/* Fade in animation for verse */
+@keyframes fadeIn {
+from {
+opacity: 0;
+transform: translateX(-50%) translateY(20px);
+}
+to {
+opacity: 1;
+transform: translateX(-50%) translateY(0);
+}
+}
+
+.verse-container {
+animation: fadeIn 1.2s ease-out;
+}
